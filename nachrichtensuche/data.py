@@ -2,6 +2,9 @@
 import csv
 from dataclasses import dataclass
 
+
+EXPECTED_ARTICLES = 10273
+
 @dataclass
 class Article:
     id: int
@@ -15,6 +18,15 @@ def read_articles(path):
         reader = csv.reader(file, delimiter=";")
         i = 0
         for row in reader:
+            if len(row) != 2:
+                raise ValueError(f"Zeile {i + 1} hat {len(row)} statt 2 Spalten")
             articles.append(Article(id=i, label=row[0], text=row[1]))
             i += 1
+    return articles
+
+def load_articles(path):
+    """prüft, ob es genau 10373 Artikel sind"""
+    articles = read_articles(path)
+    if len(articles) != EXPECTED_ARTICLES:
+        raise ValueError(f"{len(articles)} statt {EXPECTED_ARTICLES} Artikel gelesen")
     return articles
