@@ -1,8 +1,11 @@
 """Datensatz 10kGNAD einlesen"""
 import csv
 from dataclasses import dataclass
+import urllib.request
+from pathlib import Path
 
-
+DATA_URL = "https://raw.githubusercontent.com/tblock/10kGNAD/master/articles.csv"
+DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "articles.csv"
 EXPECTED_ARTICLES = 10273
 
 @dataclass
@@ -25,9 +28,17 @@ def read_articles(path):
             i += 1
     return articles
 
-def load_articles(path):
-    """prüft, ob es genau 10273 Artikel sind"""
+def load_articles(path=DATA_FILE):
+    """Lädt die Datei herunter, liest die Artikel ein und prüft, ob es genau 10273 Artikel sind"""
+    path = Path(path)
+    if not path.exists():
+        download(path)
     articles = read_articles(path)
     if len(articles) != EXPECTED_ARTICLES:
         raise ValueError(f"{len(articles)} statt {EXPECTED_ARTICLES} Artikel gelesen")
     return articles
+
+def download(path):
+    """Lädt die CSV herunter."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    urllib.request.urlretrieve(DATA_URL, path)
