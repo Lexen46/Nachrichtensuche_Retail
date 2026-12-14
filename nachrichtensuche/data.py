@@ -15,7 +15,8 @@ def read_articles(path):
     """Liest die CSV und gibt eine liste aus Artikeln zurück"""
     articles = []
     with open(path, encoding="utf-8", newline="") as file:
-        reader = csv.reader(file, delimiter=";")
+        # texte mit Semikolon stehen in einfachen Anführungszeichen und werden mit quotechar erkannt
+        reader = csv.reader(file, delimiter=";", quotechar="'")
         i = 0
         for row in reader:
             if len(row) != 2:
@@ -25,7 +26,7 @@ def read_articles(path):
     return articles
 
 def load_articles(path):
-    """prüft, ob es genau 10373 Artikel sind"""
+    """prüft, ob es genau 10273 Artikel sind"""
     articles = read_articles(path)
     if len(articles) != EXPECTED_ARTICLES:
         raise ValueError(f"{len(articles)} statt {EXPECTED_ARTICLES} Artikel gelesen")
