@@ -4,6 +4,10 @@
 # virtuelle umgebung
 .venv/
 
+# daten
+data/
 
+# python-zwischenspeicher
+__pycache__/
 
 
