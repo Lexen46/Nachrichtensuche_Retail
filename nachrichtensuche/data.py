@@ -29,16 +29,27 @@ def read_articles(path):
     return articles
 
 def load_articles(path=DATA_FILE):
-    """Lädt die Datei herunter, liest die Artikel ein und prüft, ob es genau 10273 Artikel sind"""
+    """Lädt die Datei herunter, liest die Artikel ein und prüft"""
     path = Path(path)
     if not path.exists():
         download(path)
     articles = read_articles(path)
-    if len(articles) != EXPECTED_ARTICLES:
-        raise ValueError(f"{len(articles)} statt {EXPECTED_ARTICLES} Artikel gelesen")
+    check(articles)
     return articles
 
 def download(path):
     """Lädt die CSV herunter."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    urllib.request.urlretrieve(DATA_URL, path)
+    partial = path.with_suffix(".part")
+    urllib.request.urlretrieve(DATA_URL, partial)
+    try:
+        check(read_articles(partial))
+    except ValueError:
+        partial.unlink()
+        raise
+    partial.replace(path)
+
+def check(articles):
+    """Prüft, ob es genau 10273 Artikel sind"""
+    if len(articles) != EXPECTED_ARTICLES:
+        raise ValueError(f"{len(articles)} statt {EXPECTED_ARTICLES} Artikel gelesen")
