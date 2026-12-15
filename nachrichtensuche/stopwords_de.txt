@@ -236,3 +236,16 @@ zum
 zur
 zwar
 zwischen
+
+# Eigene Ergänzung: Fragewörter fehlen in der Snowball-Liste
+# und hätten wegen ihrer Seltenheit sonst eine hohe IDF
+wer
+wen
+wem
+wessen
+wann
+warum
+wieso
+weshalb
+woher
+wohin
