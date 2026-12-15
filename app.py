@@ -23,15 +23,26 @@ with st.sidebar:
     k = st.slider("Anzahl Treffer", min_value=1, max_value=50, value=10)
 query = st.text_input("Suchbegriff")
 
-if query:
-    results = index.search(analyze(query), k=k)
-    if not results:
-        st.info("Kein Artikel enthält eines der Suchwörter.")
-    place = 1
-    for doc, score in results:
-        article = articles[doc]
-        st.subheader(f"{place}. {first_sentence(article.text)}")
-        st.caption(f"{article.label} · {score:.2f} Punkte")
-        with st.expander("Ganzen Artikel anzeigen"):
-            st.text(article.text)
-        place += 1
+if not query:
+    st.stop()
+
+terms = analyze(query)
+if not terms:
+    st.info("Die Suche enthält nur Füllwörter wie „wer“, „ist“ oder „der“. Bitte ein inhaltliches Wort ergänzen.")
+    st.stop()
+
+all_results = index.search(terms, k=len(articles))
+if not all_results:
+    st.info("Kein Artikel enthält eines der Suchwörter.")
+    st.stop()
+
+st.caption(f"{len(all_results)} Artikel enthalten mindestens ein Suchwort.")
+
+place = 1
+for doc, score in all_results[:k]:
+    article = articles[doc]
+    st.subheader(f"{place}. {first_sentence(article.text)}")
+    st.caption(f"{article.label} · {score:.2f} Punkte")
+    with st.expander("Ganzen Artikel anzeigen"):
+        st.text(article.text)
+    place += 1
