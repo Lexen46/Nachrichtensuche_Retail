@@ -1,8 +1,10 @@
 """Texte für die Suche vorbereiten"""
 import re
 from pathlib import Path
+import snowballstemmer
 
 STOPWORD_FILE = Path(__file__).with_name("stopwords_de.txt")
+STEMMER = snowballstemmer.stemmer("german")
 
 def load_stopwords(path=STOPWORD_FILE):
     """liest die Stoppwortliste"""
@@ -17,9 +19,9 @@ def load_stopwords(path=STOPWORD_FILE):
 STOPWORDS = load_stopwords()
 
 def analyze(text):
-    """schreibt alles klein und zerlegt in Wörter und entfernt Stoppwörter"""
+    """schreibt alles klein, zerlegt in Wörter und entfernt Stoppwörter und kürzt auf den Wortstamm"""
     result = []
     for word in re.findall(r"\w+", text.lower()):
         if word not in STOPWORDS:
-            result.append(word)
+            result.append(STEMMER.stemWord(word))
     return result
