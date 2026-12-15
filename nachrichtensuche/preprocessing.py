@@ -1,7 +1,25 @@
 """Texte für die Suche vorbereiten"""
 import re
+from pathlib import Path
 
+STOPWORD_FILE = Path(__file__).with_name("stopwords_de.txt")
+
+def load_stopwords(path=STOPWORD_FILE):
+    """liest die Stoppwortliste"""
+    words = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        #Kommentare, Leerzeichen entfernen
+        word = line.split("#")[0].strip()
+        if word:
+            words.add(word)
+    return words
+
+STOPWORDS = load_stopwords()
 
 def analyze(text):
-    """schreibt alles klein und zerlegt in wörter"""
-    return re.findall(r"\w+", text.lower())
+    """schreibt alles klein und zerlegt in Wörter und entfernt Stoppwörter"""
+    result = []
+    for word in re.findall(r"\w+", text.lower()):
+        if word not in STOPWORDS:
+            result.append(word)
+    return result
