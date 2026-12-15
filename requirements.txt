@@ -1,1 +1,2 @@
 snowballstemmer>=2.2
+streamlit>=1.40
