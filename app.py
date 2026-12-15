@@ -18,10 +18,13 @@ def load_index():
 articles, index = load_index()
 
 st.title("Nachrichtensuche")
+#Wenn man mehr oder weniger als 10 Artikel haben möchte
+with st.sidebar:
+    k = st.slider("Anzahl Treffer", min_value=1, max_value=50, value=10)
 query = st.text_input("Suchbegriff")
 
 if query:
-    results = index.search(analyze(query))
+    results = index.search(analyze(query), k=k)
     if not results:
         st.info("Kein Artikel enthält eines der Suchwörter.")
     place = 1
@@ -29,4 +32,6 @@ if query:
         article = articles[doc]
         st.subheader(f"{place}. {first_sentence(article.text)}")
         st.caption(f"{article.label} · {score:.2f} Punkte")
+        with st.expander("Ganzen Artikel anzeigen"):
+            st.text(article.text)
         place += 1
