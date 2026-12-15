@@ -5,6 +5,7 @@ import snowballstemmer
 
 STOPWORD_FILE = Path(__file__).with_name("stopwords_de.txt")
 STEMMER = snowballstemmer.stemmer("german")
+STEM_CACHE = {}
 
 def load_stopwords(path=STOPWORD_FILE):
     """liest die Stoppwortliste"""
@@ -18,10 +19,16 @@ def load_stopwords(path=STOPWORD_FILE):
 
 STOPWORDS = load_stopwords()
 
+def stem(word):
+    """kürzt ein Wort auf seinen Stamm und speichert es im Cache"""
+    if word not in STEM_CACHE:
+        STEM_CACHE[word] = STEMMER.stemWord(word)
+    return STEM_CACHE[word]
+
 def analyze(text):
     """schreibt alles klein, zerlegt in Wörter und entfernt Stoppwörter und kürzt auf den Wortstamm"""
     result = []
     for word in re.findall(r"\w+", text.lower()):
         if word not in STOPWORDS:
-            result.append(STEMMER.stemWord(word))
+            result.append(stem(word))
     return result
