@@ -25,10 +25,17 @@ def stem(word):
         STEM_CACHE[word] = STEMMER.stemWord(word)
     return STEM_CACHE[word]
 
+def normalize_numbers(text):
+    """verhindert trennung der zahlen"""
+    text = re.sub(r"(?<=\d)\.(?=\d{3}\b)", "", text)
+    text = re.sub(r"(?<=\d),(?=\d)", "_", text)
+    text = text.replace("%", " Prozent ")
+    return text
+
 def analyze(text):
     """schreibt alles klein, zerlegt in Wörter und entfernt Stoppwörter und kürzt auf den Wortstamm"""
     result = []
-    for word in re.findall(r"\w+", text.lower()):
+    for word in re.findall(r"\w+", normalize_numbers(text).lower()):
         if word not in STOPWORDS:
             result.append(stem(word))
     return result
