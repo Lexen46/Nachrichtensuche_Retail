@@ -1,2 +1,4 @@
-snowballstemmer>=2.2
-streamlit>=1.40
+snowballstemmer>=3.2
+streamlit>=1.68
+sentence-transformers>=6.3
+numpy>=2.5
