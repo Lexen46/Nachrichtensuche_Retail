@@ -4,14 +4,15 @@ import time
 
 import numpy as np
 from sentence_transformers import SentenceTransformer
-
-from nachrichtensuche.data import DATA_FILE, load_articles
+from pathlib import Path
+from nachrichtensuche.data import load_articles
 
 MODEL_NAME = "microsoft/harrier-oss-v1-270m"
 CHUNK_WORDS = 250
 OVERLAP_WORDS = 50
-VECTOR_FILE = DATA_FILE.parent / "vectors.npy"
-INFO_FILE = DATA_FILE.parent / "vectors.json"
+VECTOR_DIR = Path(__file__).resolve().parent.parent / "vectors"
+VECTOR_FILE = VECTOR_DIR / "vectors.npy"
+INFO_FILE = VECTOR_DIR / "vectors.json"
 QUERY_PROMPT = "web_search_query"
 
 
@@ -56,7 +57,8 @@ def compute_vectors(articles, model):
 
 
 def save_vectors(vectors, info):
-    """speichert die Vektoren und die Angaben dazu im Datenordner"""
+    """speichert die Vektoren und die Angaben dazu im Ordner vectors"""
+    VECTOR_DIR.mkdir(exist_ok=True)
     np.save(VECTOR_FILE, vectors)
     INFO_FILE.write_text(json.dumps(info, indent=2), encoding="utf-8")
 

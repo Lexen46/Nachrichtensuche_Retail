@@ -1,0 +1,6 @@
+{
+  "model": "microsoft/harrier-oss-v1-270m",
+  "chunk_words": 250,
+  "overlap_words": 50,
+  "articles": 10273
+}

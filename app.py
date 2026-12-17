@@ -1,12 +1,14 @@
 """Oberfläche der Nachrichtensuche"""
+import numpy as np
 import streamlit as st
+from sentence_transformers import SentenceTransformer
 
 from nachrichtensuche.bm25 import BM25
 from nachrichtensuche.data import load_articles
 from nachrichtensuche.display import first_sentence
 from nachrichtensuche.preprocessing import analyze
-from nachrichtensuche.semantic import MODEL_NAME, SemanticSearch, load_vectors
-from sentence_transformers import SentenceTransformer
+from nachrichtensuche.semantic import (MODEL_NAME, SemanticSearch, compute_vectors, load_vectors,
+                                       save_vectors, vector_info)
 
 
 @st.cache_resource
@@ -15,7 +17,6 @@ def get_articles():
     return load_articles()
 
 
-# nach ersten laufen, nur noch das gespeicherte Ergebnis, welches immer gleich ist
 @st.cache_resource
 def load_bm25():
     """baut den BM25-Index"""
@@ -25,14 +26,18 @@ def load_bm25():
     return BM25(docs)
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Semantische Suche wird geladen. Fehlen die Vektoren, werden sie berechnet, "
+                                "das dauert auf der CPU rund 45 Minuten.")
 def load_semantic():
-    """lädt Modell und Vektoren für die semantische Suche, nur beim ersten Aufruf"""
+    """lädt Modell und Vektoren für die semantische Suche, berechnet die Vektoren, falls sie fehlen"""
     articles = get_articles()
+    model = SentenceTransformer(MODEL_NAME)
     vectors = load_vectors(articles)
     if vectors is None:
-        return None
-    return SemanticSearch(articles, vectors, SentenceTransformer(MODEL_NAME))
+        vectors = compute_vectors(articles, model)
+        save_vectors(vectors, vector_info(articles))
+        vectors = vectors.astype(np.float32)
+    return SemanticSearch(articles, vectors, model)
 
 
 def show_results(articles, results, unit):
@@ -65,20 +70,15 @@ def show_bm25(articles, query, k):
 def show_semantic(articles, query, k):
     """semantische Suche, liefert immer die k ähnlichsten Artikel"""
     semantic = load_semantic()
-    if semantic is None:
-        load_semantic.clear()  # nicht merken, beim nächsten Mal neu versuchen
-        st.error("Die Vektoren fehlen oder passen nicht zu den Einstellungen. "
-                 "Bitte einmal `python -m nachrichtensuche.semantic` ausführen.")
-        return
     show_results(articles, semantic.search(query, k=k), "Ähnlichkeit")
 
 
 articles = get_articles()
 
 st.title("Nachrichtensuche")
-# Wenn man mehr oder weniger als 10 Artikel haben möchte
 with st.sidebar:
     method = st.radio("Verfahren", ["BM25", "Semantisch", "Beide nebeneinander"])
+    # Wenn man mehr oder weniger als 10 Artikel haben möchte
     k = st.slider("Anzahl Treffer", min_value=1, max_value=50, value=10)
 query = st.text_input("Suchbegriff")
 
