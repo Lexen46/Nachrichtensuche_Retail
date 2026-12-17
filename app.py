@@ -14,6 +14,17 @@ def load_index():
     index = BM25([analyze(a.text) for a in articles])
     return articles, index
 
+def show_results(articles, results, unit):
+    """zeigt die Treffer mit Platz, Überschrift, Ressort, Wert und aufklappbarem Artikel"""
+    place = 1
+    for doc, score in results:
+        article = articles[doc]
+        st.subheader(f"{place}. {first_sentence(article.text)}")
+        st.caption(f"{article.label} · {score:.2f} {unit}")
+        with st.expander("Ganzen Artikel anzeigen"):
+            st.text(article.text)
+        place += 1
+
 
 articles, index = load_index()
 
@@ -38,11 +49,4 @@ if not all_results:
 
 st.caption(f"{len(all_results)} Artikel enthalten mindestens ein Suchwort.")
 
-place = 1
-for doc, score in all_results[:k]:
-    article = articles[doc]
-    st.subheader(f"{place}. {first_sentence(article.text)}")
-    st.caption(f"{article.label} · {score:.2f} Punkte")
-    with st.expander("Ganzen Artikel anzeigen"):
-        st.text(article.text)
-    place += 1
+show_results(articles, all_results[:k], "Punkte")
