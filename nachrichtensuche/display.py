@@ -3,6 +3,7 @@ import re
 
 MAX_LENGTH = 120
 
+
 def first_sentence(text, max_length=MAX_LENGTH):
     """gibt den ersten Satz als Überschrift zurück, zu lange Sätze werden gekürzt"""
     match = re.match(r"(.+?[.!?])\s", text)

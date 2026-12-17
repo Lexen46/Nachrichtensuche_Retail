@@ -6,6 +6,7 @@ from nachrichtensuche.data import load_articles
 from nachrichtensuche.display import first_sentence
 from nachrichtensuche.preprocessing import analyze
 from nachrichtensuche.semantic import MODEL_NAME, SemanticSearch, load_vectors
+from sentence_transformers import SentenceTransformer
 
 
 @st.cache_resource
@@ -16,12 +17,13 @@ def get_articles():
 
 # nach ersten laufen, nur noch das gespeicherte Ergebnis, welches immer gleich ist
 @st.cache_resource
-def load_index():
+def load_bm25():
     """baut den BM25-Index"""
     docs = []
     for article in get_articles():
         docs.append(analyze(article.text))
     return BM25(docs)
+
 
 @st.cache_resource
 def load_semantic():
@@ -43,6 +45,7 @@ def show_results(articles, results, unit):
         with st.expander("Ganzen Artikel anzeigen"):
             st.text(article.text)
         place += 1
+
 
 def show_bm25(articles, query, k):
     """BM25-Suche mit Trefferzahl und Hinweisen"""
@@ -75,7 +78,7 @@ articles = get_articles()
 st.title("Nachrichtensuche")
 # Wenn man mehr oder weniger als 10 Artikel haben möchte
 with st.sidebar:
-    method = st.radio("Verfahren", ["BM25", "Semantisch"])
+    method = st.radio("Verfahren", ["BM25", "Semantisch", "Beide nebeneinander"])
     k = st.slider("Anzahl Treffer", min_value=1, max_value=50, value=10)
 query = st.text_input("Suchbegriff")
 
@@ -84,5 +87,13 @@ if not query:
 
 if method == "BM25":
     show_bm25(articles, query, k)
-else:
+elif method == "Semantisch":
     show_semantic(articles, query, k)
+else:
+    left, right = st.columns(2)
+    with left:
+        st.header("BM25")
+        show_bm25(articles, query, k)
+    with right:
+        st.header("Semantisch")
+        show_semantic(articles, query, k)

@@ -8,11 +8,13 @@ DATA_URL = "https://raw.githubusercontent.com/tblock/10kGNAD/master/articles.csv
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "articles.csv"
 EXPECTED_ARTICLES = 10273
 
+
 @dataclass
 class Article:
     id: int
     label: str  # Ressort
-    text: str   # titel und text
+    text: str  # titel und text
+
 
 def read_articles(path):
     """Liest die CSV und gibt eine liste aus Artikeln zurück"""
@@ -28,6 +30,7 @@ def read_articles(path):
             i += 1
     return articles
 
+
 def load_articles(path=DATA_FILE):
     """Lädt die Datei herunter, liest die Artikel ein und prüft"""
     path = Path(path)
@@ -36,6 +39,7 @@ def load_articles(path=DATA_FILE):
     articles = read_articles(path)
     check(articles)
     return articles
+
 
 def download(path):
     """Lädt die CSV herunter."""
@@ -48,6 +52,7 @@ def download(path):
         partial.unlink()
         raise
     partial.replace(path)
+
 
 def check(articles):
     """Prüft, ob es genau 10273 Artikel sind"""
