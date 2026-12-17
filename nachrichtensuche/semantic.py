@@ -12,6 +12,7 @@ CHUNK_WORDS = 250
 OVERLAP_WORDS = 50
 VECTOR_FILE = DATA_FILE.parent / "vectors.npy"
 INFO_FILE = DATA_FILE.parent / "vectors.json"
+QUERY_PROMPT = "web_search_query"
 
 
 def split_into_chunks(text, size=CHUNK_WORDS, overlap=OVERLAP_WORDS):
@@ -58,6 +59,40 @@ def save_vectors(vectors, info):
     """speichert die Vektoren und die Angaben dazu im Datenordner"""
     np.save(VECTOR_FILE, vectors)
     INFO_FILE.write_text(json.dumps(info, indent=2), encoding="utf-8")
+
+def load_vectors(articles):
+    """lädt die gespeicherten Vektoren, sonst None"""
+    if not VECTOR_FILE.exists() or not INFO_FILE.exists():
+        return None
+    info = json.loads(INFO_FILE.read_text(encoding="utf-8"))
+    if info != vector_info(articles):
+        return None
+    return np.load(VECTOR_FILE).astype(np.float32) #32 damit der Prozessor besser Rechnen kann
+
+
+class SemanticSearch:
+    """semantische Suche, jeder Artikel zählt mit seinem besten Abschnitt (MaxP)"""
+
+    def __init__(self, articles, vectors, model):
+        self.model = model
+        self.vectors = vectors
+        starts = []
+        position = 0
+        for article in articles:
+            starts.append(position)
+            position += len(split_into_chunks(article.text))
+        self.starts = np.array(starts)
+
+    def search(self, query, k=10):
+        """gibt die k besten Artikel als Liste von Artikelnummer und Ähnlichkeit zurück"""
+        query_vector = self.model.encode(query, prompt_name=QUERY_PROMPT, normalize_embeddings=True)
+        chunk_scores = self.vectors @ query_vector    #Matixmultiplikation
+        article_scores = np.maximum.reduceat(chunk_scores, self.starts)
+        best = np.argsort(-article_scores)[:k]
+        results = []
+        for doc in best:
+          results.append((int(doc), float(article_scores[doc])))
+        return results
 
 
 if __name__ == "__main__":
