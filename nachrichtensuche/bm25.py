@@ -19,14 +19,16 @@ class BM25:
             self.tfs.append(Counter(doc))
             self.lengths.append(len(doc))
         self.avgl = sum(self.lengths) / len(docs)
-        df = Counter()
-        # zählt wie viele Artikel ein Wort haben
-        for tf in self.tfs:
-            df.update(tf.keys())
+        self.postings = {}
+        # zu jedem Wort die Artikel, die es enthalten
+        for doc, tf in enumerate(self.tfs):
+            for word in tf:
+                self.postings.setdefault(word, []).append(doc)
         n = len(docs)
         self.idf = {}
         # für jedes Wort die Seltenheit
-        for word, count in df.items():
+        for word, docs_with_word in self.postings.items():
+            count = len(docs_with_word)
             self.idf[word] = math.log(1 + (n - count + 0.5) / (count + 0.5))
 
     def score(self, query, doc):
@@ -44,7 +46,12 @@ class BM25:
     def search(self, query, k=10):
         """die k Artikel mit den meisten Punkten."""
         results = []
-        for doc in range(len(self.tfs)):
+
+        candidates = set()
+        # nur Artikel, die mindestens ein Suchwort enthalten
+        for word in set(query):
+            candidates.update(self.postings.get(word, []))
+        for doc in sorted(candidates):
             score = self.score(query, doc)
             if score > 0:
                 results.append((doc, score))
