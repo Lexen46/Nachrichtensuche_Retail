@@ -1,10 +1,10 @@
 """Semantische Suche mit Embeddings"""
 import json
 import time
+from pathlib import Path
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
-from pathlib import Path
+
 from nachrichtensuche.data import load_articles
 
 MODEL_NAME = "microsoft/harrier-oss-v1-270m"
@@ -99,6 +99,7 @@ class SemanticSearch:
 
 
 if __name__ == "__main__":
+    from sentence_transformers import SentenceTransformer
     articles = load_articles()
     model = SentenceTransformer(MODEL_NAME)
     start = time.perf_counter()

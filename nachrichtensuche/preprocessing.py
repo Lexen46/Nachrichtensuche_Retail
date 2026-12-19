@@ -1,6 +1,7 @@
 """Texte für die Suche vorbereiten"""
 import re
 from pathlib import Path
+
 import snowballstemmer
 
 STOPWORD_FILE = Path(__file__).with_name("stopwords_de.txt")

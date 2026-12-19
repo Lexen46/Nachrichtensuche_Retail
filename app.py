@@ -1,7 +1,7 @@
 """Oberfläche der Nachrichtensuche"""
 import numpy as np
 import streamlit as st
-from sentence_transformers import SentenceTransformer
+
 
 from nachrichtensuche.bm25 import BM25
 from nachrichtensuche.data import load_articles
@@ -30,6 +30,7 @@ def load_bm25():
                                 "das dauert auf der CPU rund 45 Minuten.")
 def load_semantic():
     """lädt Modell und Vektoren für die semantische Suche, berechnet die Vektoren, falls sie fehlen"""
+    from sentence_transformers import SentenceTransformer
     articles = get_articles()
     model = SentenceTransformer(MODEL_NAME)
     vectors = load_vectors(articles)
@@ -81,6 +82,10 @@ with st.sidebar:
     # Wenn man mehr oder weniger als 10 Artikel haben möchte
     k = st.slider("Anzahl Treffer", min_value=1, max_value=50, value=10)
 query = st.text_input("Suchbegriff")
+
+# beim Start vorwärmen: Seite und Suchfeld sind schon da, das Laden ist sichtbar
+load_bm25()
+load_semantic()
 
 if not query:
     st.stop()
