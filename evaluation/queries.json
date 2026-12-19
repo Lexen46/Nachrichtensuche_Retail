@@ -1,0 +1,104 @@
+[
+  {
+    "id": 1,
+    "type": "Name",
+    "query": "Elon Musk",
+    "relevant": "Artikel über Elon Musk oder seine Firmen, wenn es um ihn selbst geht, etwa Tesla, SpaceX oder seine Pläne; Artikel, in denen er nur nebenbei erwähnt wird, zählen nicht."
+  },
+  {
+    "id": 2,
+    "type": "Name",
+    "query": "Netflix",
+    "relevant": "Artikel über den Streamingdienst Netflix, etwa seinen Start in Österreich, Serien, Preise oder Konkurrenz; Artikel, in denen Netflix nur nebenbei erwähnt wird, zählen nicht."
+  },
+  {
+    "id": 3,
+    "type": "Thema",
+    "query": "Mindestsicherung",
+    "relevant": "Artikel über die Mindestsicherung in Österreich, etwa Höhe, Kürzungen oder Streit zwischen den Ländern; eine bloße Erwähnung in einem Artikel über ein anderes Thema zählt nicht."
+  },
+  {
+    "id": 4,
+    "type": "Thema",
+    "query": "Dinosaurier",
+    "relevant": "Artikel über Dinosaurier, etwa Fossilfunde oder Forschung zu ihrem Leben und Aussterben; Artikel, in denen das Wort nur bildlich vorkommt (\"ein Dinosaurier der Branche\"), zählen nicht."
+  },
+  {
+    "id": 5,
+    "type": "mehrdeutig",
+    "query": "Golf",
+    "relevant": "Artikel über die Sportart Golf, etwa Turniere, Spieler oder Golfplätze; Golfstaaten, der Golf von Guinea und das Automodell zählen nicht."
+  },
+  {
+    "id": 6,
+    "type": "Umschreibung",
+    "query": "Autokonzern schummelt bei Dieselmotoren",
+    "relevant": "Artikel über den VW-Abgasskandal, also manipulierte Abgaswerte bei Dieselautos und seine Folgen; allgemeine Artikel über Autos oder Luftverschmutzung zählen nicht."
+  },
+  {
+    "id": 7,
+    "type": "Frage",
+    "query": "Warum sind Drogen schlecht?",
+    "relevant": "Artikel über gesundheitliche oder gesellschaftliche Schäden von Drogen, etwa Sucht, Abhängigkeit oder Studien zu ihren Risiken; Artikel über Drogenhandel oder Festnahmen ohne Bezug zu den Folgen zählen nicht."
+  },
+  {
+    "id": 8,
+    "type": "Ereignis",
+    "query": "Anschläge in Paris im November 2015",
+    "relevant": "Artikel über die Terroranschläge in Paris am 13. November 2015, die Täter, Ermittlungen oder Folgen; Artikel über andere Anschläge, etwa auf Charlie Hebdo, zählen nicht."
+  },
+  {
+    "id": 9,
+    "type": "Tippfehler",
+    "query": "Dopping im Sport",
+    "relevant": "Artikel über Dopingfälle, Dopingkontrollen oder Sperren im Sport; Artikel, in denen Doping nur nebenbei erwähnt wird, zählen nicht."
+  },
+  {
+    "id": 10,
+    "type": "Englisch",
+    "query": "Hungary border fence refugees",
+    "relevant": "Artikel über den Grenzzaun Ungarns gegen Flüchtlinge und die Folgen; Zäune an anderen Grenzen, etwa in Spielfeld, zählen nicht."
+  },
+  {
+    "id": 11,
+    "type": "Englisch",
+    "query": "virtual reality headset",
+    "relevant": "Artikel über Brillen für virtuelle Realität, etwa Oculus Rift, HTC Vive oder Playstation VR, ihre Technik, Preise oder Spiele; andere Spielkonsolen oder Smartphones ohne VR-Bezug zählen nicht."
+  },
+  {
+    "id": 12,
+    "type": "Abkürzung",
+    "query": "KI",
+    "relevant": "Artikel über künstliche Intelligenz, etwa AlphaGo, selbstlernende Programme oder Debatten über ihre Folgen; Artikel, in denen KI nur am Rande erwähnt wird, zählen nicht."
+  },
+  {
+    "id": 13,
+    "type": "Kompositum",
+    "query": "Wahl Bundespräsident",
+    "relevant": "Artikel über die Wahl eines Bundespräsidenten, vor allem die Bundespräsidentenwahl 2016 in Österreich mit Kandidaten, Ergebnissen oder Stichwahl; Präsidentschaftswahlen in anderen Ländern wie den USA zählen nicht, weil dort kein Bundespräsident gewählt wird."
+  },
+  {
+    "id": 14,
+    "type": "Kombination",
+    "query": "Flüchtlinge Schule",
+    "relevant": "Artikel über Flüchtlingskinder in Schulen oder über Bildung und Unterricht für Flüchtlinge; Artikel, die nur eines der beiden Themen behandeln, zählen nicht."
+  },
+  {
+    "id": 15,
+    "type": "Schreibweise",
+    "query": "GTA6",
+    "relevant": "Artikel über die Videospielreihe Grand Theft Auto (GTA), etwa neue Teile, Verkaufszahlen oder Debatten um das Spiel; andere Videospiele zählen nicht. Einen sechsten Teil gab es 2015/16 noch nicht."
+  },
+  {
+    "id": 16,
+    "type": "Verneinung",
+    "query": "Apple ohne iPhone",
+    "relevant": "Artikel über die Firma Apple, in denen das iPhone nicht das Thema ist, etwa Apple Watch, Mac, Apple Music oder Streit mit Behörden; Artikel über das iPhone zählen nicht."
+  },
+  {
+    "id": 17,
+    "type": "ohne Treffer",
+    "query": "Zorro",
+    "relevant": "Artikel über die Figur Zorro. Im Datensatz gibt es keinen solchen Artikel; geprüft wird, ob das Verfahren das erkennen lässt oder trotzdem scheinbar passende Treffer zeigt."
+  }
+]
