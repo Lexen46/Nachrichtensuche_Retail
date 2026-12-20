@@ -9,22 +9,30 @@ In der Oberfläche lassen sich beide einzeln oder nebeneinander ausprobieren.
 
 ## Starten
 
-Voraussetzung: Python (getestet mit 3.14).
+Voraussetzung: Python 3.12 oder neuer (getestet mit 3.13 und 3.14).
+
+macOS und Linux:
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+    streamlit run app.py
+
+Windows:
 
     python -m venv .venv
     .venv\Scripts\activate
     pip install -r requirements.txt
     streamlit run app.py
 
-Unter macOS und Linux heißt die zweite Zeile `source .venv/bin/activate`.
+Findet Windows `python` nicht, hilft `py`. Blockiert PowerShell das Aktivieren, geht es auch ohne: `.venv\Scripts\python -m pip install -r requirements.txt` und `.venv\Scripts\python -m streamlit run app.py`.
 
-Der Browser öffnet sich unter `http://localhost:8501`. Beim ersten Start
+Der Browser öffnet sich unter `http://localhost:8501`. Nach jedem Start bereitet die App beide Suchen vor, das dauert je nach Rechner eine halbe bis gut eine Minute (gemessen 30 Sekunden auf eigenem Desktop-PC, 1:15 auf Firmen-Laptop). Der Fortschritt ist zu sehen, Treffer erscheinen erst danach. Beim ersten Start lädt die App außerdem
 
-- lädt die App den Datensatz (rund 27 MB) nach `data/` herunter,
-- lädt das Modell harrier-oss-v1-270m herunter (einige Hundert MB),
-- bereitet beide Suchen vor. Das dauert etwa eine halbe Minute, dazu kommt die Zeit für die Downloads. Der Fortschritt ist zu sehen.
+- den Datensatz (rund 27 MB) nach `data/`,
+- das Modell harrier-oss-v1-270m (einige Hundert MB).
 
-Danach erscheinen die Treffer sofort. Die Vektoren aller Artikel liegen fertig im Ordner `vectors/`. Neu erzeugen lassen sie sich mit `python -m nachrichtensuche.semantic`, das dauert auf der CPU rund 45 Minuten.
+Ist alles vorbereitet, erscheinen die Treffer sofort. Die Vektoren aller Artikel liegen fertig im Ordner `vectors/`. Neu erzeugen lassen sie sich mit `python -m nachrichtensuche.semantic`, das dauert auf der CPU rund 45 Minuten.
 
 ## Benutzung
 
