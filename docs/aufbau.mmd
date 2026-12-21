@@ -1,0 +1,20 @@
+flowchart LR
+    subgraph vor["Vorbereitung"]
+        D["10.273 Artikel<br/>data.py"]
+        P["Vorverarbeitung<br/>preprocessing.py"]
+        I["invertierter Index<br/>bm25.py<br/>bei jedem Start"]
+        C["21.338 Abschnitte<br/>semantic.py"]
+        E[("Vektoren aller Abschnitte<br/>vectors/<br/>einmal berechnet, mitgeliefert")]
+    end
+    subgraph suche["Bei jeder Suche"]
+        Q["Anfrage<br/>app.py"]
+        PQ["Vorverarbeitung"]
+        S1["BM25-Punkte für Artikel<br/>mit einem Suchwort"]
+        MQ["harrier rechnet<br/>Anfrage in Vektor um"]
+        S2["Vergleich mit allen Abschnitten,<br/>bester Abschnitt je Artikel"]
+        A["Top 10 beider Verfahren<br/>nebeneinander"]
+    end
+    D --> P --> I --> S1
+    D --> C --> E --> S2
+    Q --> PQ --> S1 --> A
+    Q --> MQ --> S2 --> A

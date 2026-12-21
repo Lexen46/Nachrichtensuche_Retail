@@ -60,6 +60,14 @@ Die semantische Suche ist bei 12 von 16 Anfragen besser. Vorgehen, Ergebnisse je
 
 ## Aufbau
 
+So hängen die Teile zusammen. Der Kasten „Vorbereitung“ zeigt, was vorab passiert, der Kasten „Bei jeder Suche“, was bei jeder Anfrage passiert:
+
+![Aufbau: Vorbereitung und Suche](docs/aufbau.png)
+
+Das Diagramm ist mit Mermaid gezeichnet, der Quelltext liegt in `docs/aufbau.mmd`.
+
+Die Dateien:
+
     app.py                    Oberfläche (Streamlit)
     nachrichtensuche/
         data.py               Datensatz laden
@@ -71,6 +79,7 @@ Die semantische Suche ist bei 12 von 16 Anfragen besser. Vorgehen, Ergebnisse je
     vectors/                  vorberechnete Vektoren aller Abschnitte
     evaluation/               Testanfragen, Bewertungsbogen, Urteile, Kennzahlen
     tests/                    Tests
+    docs/                     Diagramm zum Aufbau, als Bild und als Mermaid-Text
 
 ## Weitere Unterlagen
 

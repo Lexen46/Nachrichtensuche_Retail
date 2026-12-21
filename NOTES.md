@@ -105,6 +105,8 @@ Diese Notizen fassen die wichtigsten Entscheidungen, die Bewertung und die Grenz
 | Zorro | ohne Treffer | nicht bewertbar | nicht bewertbar |
 | **Mittel über 16 Anfragen** | | **0,54** | **0,80** |
 
+![nDCG@10 je Anfrage, BM25 gegen semantisch](evaluation/nDCG_je_Anfrage.png)
+
 P@10: 0,58 gegen 0,77. Besser bei: semantisch 12, BM25 4, gleich 0. Permutationstest p = 0,003.
 
 **Beobachtungen:**
